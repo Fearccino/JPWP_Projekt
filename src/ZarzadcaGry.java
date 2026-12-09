@@ -40,12 +40,12 @@ public class ZarzadcaGry {
     }
 
     public void sortowanieSmieci(int numerKosza){
-        Smiec smiec = tasmociag.get(0);
-        kosze[numerKosza].wrzucSmiec(smiec);
-        tasmociag.remove(0);
         if (tasmociag.isEmpty()){
             return; //koniec jezeli nie ma nic na tasmie
         }
+        Smiec smiec = tasmociag.get(0);
+        kosze[numerKosza].wrzucSmiec(smiec);
+        tasmociag.remove(0);
     }
 
     public void rozdzielAktualnySmiec(){

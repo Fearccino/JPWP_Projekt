@@ -7,6 +7,7 @@ public class Okno extends JFrame {
     private ZarzadcaGry zarzadca;
     private JLabel tasmociag;
     private JLabel status;
+    private JProgressBar[] paskiZapelnienia;
 
     public Okno() {
         zarzadca = new ZarzadcaGry();
@@ -30,21 +31,40 @@ public class Okno extends JFrame {
         });
         panelGorny.add(przyciskRozdziel);
         add(panelGorny, BorderLayout.NORTH);
-
         JPanel panelKoszy = new JPanel(new GridLayout(1, 5, 10, 10));
         String[] etykietyKoszy = {"PLASTIK", "PAPIER", "SZKŁO", "BIO", "ZMIESZANE"};
+        paskiZapelnienia = new JProgressBar[5];
 
         for (int i = 0; i < 5; i++) {
             final int numerKosza = i;
+            JPanel kolumnaKosza = new JPanel(new BorderLayout(5, 5)); // przeniesione do środka pętli
+
             JButton przycisk = new JButton(etykietyKoszy[i]);
             przycisk.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
                     zarzadca.sortowanieSmieci(numerKosza);
                     odswiezWidok();
+
+                    if (zarzadca.kosze[numerKosza].poziomZapelnienia >= 100) {
+                        JOptionPane.showMessageDialog(
+                                Okno.this,
+                                "Kosz na " + zarzadca.kosze[numerKosza].rodzaj + " jest pełny (100%)",
+                                "Uwaga",
+                                JOptionPane.WARNING_MESSAGE
+                        );
+                    }
                 }
             });
-            panelKoszy.add(przycisk);
+
+            JProgressBar pasek = new JProgressBar(0, 100);
+            pasek.setValue(0);
+            pasek.setStringPainted(true);
+            paskiZapelnienia[i] = pasek;
+
+            kolumnaKosza.add(przycisk, BorderLayout.CENTER);
+            kolumnaKosza.add(pasek, BorderLayout.SOUTH);
+            panelKoszy.add(kolumnaKosza);
         }
         add(panelKoszy, BorderLayout.CENTER);
 
@@ -58,6 +78,7 @@ public class Okno extends JFrame {
     }
 
     private void odswiezWidok() {
+
         if (!zarzadca.tasmociag.isEmpty()) {
             Smiec aktualny = zarzadca.tasmociag.get(0);
             tasmociag.setText("Aktualny odpad: " + aktualny.nazwa +
@@ -66,6 +87,14 @@ public class Okno extends JFrame {
         } else {
             tasmociag.setText("Wszystkie śmieci zostały posortowane.");
         }
+
+        String tesktStatusu = "Czystość:";
+        for(int i =0; i< zarzadca.kosze.length;i++){
+            Kosz k = zarzadca.kosze[i];
+            tesktStatusu += k.rodzaj+": " + k.poziomCzystosci + "% | ";
+            paskiZapelnienia[i].setValue((int) k.poziomZapelnienia);
+        }
+        status.setText(tesktStatusu);
     }
 
     public static void main(String[] args) {
