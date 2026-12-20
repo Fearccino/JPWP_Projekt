@@ -12,7 +12,7 @@ public class Okno extends JFrame {
     public Okno() {
         zarzadca = new ZarzadcaGry();
         setTitle("Gra - sortuj smieci");
-        setSize(800, 400);
+        setSize(900, 450);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout(10, 10));
 
@@ -31,15 +31,26 @@ public class Okno extends JFrame {
         });
         panelGorny.add(przyciskRozdziel);
         add(panelGorny, BorderLayout.NORTH);
+
         JPanel panelKoszy = new JPanel(new GridLayout(1, 5, 10, 10));
-        String[] etykietyKoszy = {"PLASTIK", "PAPIER", "SZKŁO", "BIO", "ZMIESZANE"};
+        String[] sciezkiObrazkow = {
+                "obrazy/plastik.png",
+                "obrazy/papier.png",
+                "obrazy/szklo.png",
+                "obrazy/bio.png",
+                "obrazy/zmieszane.png"
+        };
         paskiZapelnienia = new JProgressBar[5];
 
         for (int i = 0; i < 5; i++) {
             final int numerKosza = i;
             JPanel kolumnaKosza = new JPanel(new BorderLayout(5, 5)); // przeniesione do środka pętli
 
-            JButton przycisk = new JButton(etykietyKoszy[i]);
+            JButton przycisk = new JButton(new ImageIcon(sciezkiObrazkow[i]));
+            przycisk.setContentAreaFilled(false);
+            przycisk.setBorderPainted(false);
+            przycisk.setFocusPainted(false);
+            przycisk.setCursor(new Cursor(Cursor.HAND_CURSOR));
             przycisk.addActionListener(new ActionListener() {
                 @Override
                 public void actionPerformed(ActionEvent e) {
